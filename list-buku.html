@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Buku - Perpustakaan Kota Samarinda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            border-bottom: 3px solid #34495e;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .search-box {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-box select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .status {
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .tersedia {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .dipinjam {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .info-text {
+            margin-top: 20px;
+            color: #666;
+            font-style: italic;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Perpustakaan Kota</div>
+            <ul class="nav-links">
+                <li><a href="landing-page.html">Beranda</a></li>
+                <li><a href="peminjaman.html">Peminjaman</a></li>
+                <li><a href="list-buku.html">List Buku</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content">
+        <h2>Daftar Koleksi Buku</h2>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari judul buku atau pengarang...">
+            <select id="filterKategori">
+                <option value="">Semua Kategori</option>
+                <option value="Fiksi">Fiksi</option>
+                <option value="Non-Fiksi">Non-Fiksi</option>
+                <option value="Referensi">Referensi</option>
+            </select>
+            <select id="filterStatus">
+                <option value="">Semua Status</option>
+                <option value="Tersedia">Tersedia</option>
+                <option value="Dipinjam">Dipinjam</option>
+            </select>
+        </div>
+        
+        <table id="tableBuku">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Judul Buku</th>
+                    <th>Pengarang</th>
+                    <th>Kategori</th>
+                    <th>Tahun</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Bumi Manusia</td>
+                    <td>Pramoedya Ananta Toer</td>
+                    <td>Fiksi</td>
+                    <td>1980</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Laskar Pelangi</td>
+                    <td>Andrea Hirata</td>
+                    <td>Fiksi</td>
+                    <td>2005</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Ronggeng Dukuh Paruk</td>
+                    <td>Ahmad Tohari</td>
+                    <td>Fiksi</td>
+                    <td>1982</td>
+                    <td><span class="status dipinjam">Dipinjam</span></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Cantik Itu Luka</td>
+                    <td>Eka Kurniawan</td>
+                    <td>Referensi</td>
+                    <td>2002</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Pulang</td>
+                    <td>Leila S. Chudori</td>
+                    <td>Referensi</td>
+                    <td>2012</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Perahu Kertas</td>
+                    <td>Dee Lestari</td>
+                    <td>Non-Fiksi</td>
+                    <td>2009</td>
+                    <td><span class="status dipinjam">Dipinjam</span></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Negeri 5 Menara</td>
+                    <td>Ahmad Fuadi</td>
+                    <td>Fiksi</td>
+                    <td>2009</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Sang Pemimpi</td>
+                    <td>Andrea Hirata</td>
+                    <td>Fiksi</td>
+                    <td>2006</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Edensor</td>
+                    <td>Andrea Hirata</td>
+                    <td>Fiksi</td>
+                    <td>2007</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Tenggelamnya Kapal Van Der Wijck</td>
+                    <td>Hamka</td>
+                    <td>Fiksi</td>
+                    <td>1938</td>
+                    <td><span class="status dipinjam">Dipinjam</span></td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Di Bawah Lindungan Ka'bah</td>
+                    <td>Hamka</td>
+                    <td>Fiksi</td>
+                    <td>1936</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>Bintang di Surga</td>
+                    <td>Clara Ng</td>
+                    <td>Fiksi</td>
+                    <td>2003</td>
+                    <td><span class="status tersedia">Tersedia</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="info-text">Catatan: Untuk peminjaman buku, silakan kunjungi halaman Peminjaman atau hubungi petugas perpustakaan.</p>
+    </div>
+
+    <footer>
+        <p>Perpustakaan Kota Samarinda - Jl. Mangkupalas, Samarinda</p>
+        <p>Telp: 088888888888 | Email: info@perpuskotasmd.id</p>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const filterKategori = document.getElementById('filterKategori');
+        const filterStatus = document.getElementById('filterStatus');
+        const tableBody = document.querySelector('#tableBuku tbody');
+        const rows = Array.from(tableBody.querySelectorAll('tr'));
+
+        function filterTable() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const kategori = filterKategori.value;
+            const status = filterStatus.value;
+
+            rows.forEach(row => {
+                const judul = row.cells[1].textContent.toLowerCase();
+                const pengarang = row.cells[2].textContent.toLowerCase();
+                const rowKategori = row.cells[3].textContent;
+                const rowStatus = row.cells[5].textContent.trim();
+
+                const matchSearch = judul.includes(searchTerm) || pengarang.includes(searchTerm);
+                const matchKategori = !kategori || rowKategori === kategori;
+                const matchStatus = !status || rowStatus === status;
+
+                if (matchSearch && matchKategori && matchStatus) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        searchInput.addEventListener('input', filterTable);
+        filterKategori.addEventListener('change', filterTable);
+        filterStatus.addEventListener('change', filterTable);
+    </script>
+</body>
+</html>
