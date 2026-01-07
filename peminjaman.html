@@ -5,19 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Peminjaman Buku - Perpustakaan Kota Samarinda</title>
     <style>
-        body {
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
             font-family: Arial, sans-serif;
             line-height: 1.6;
             color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         header {
-            background: #2c3e50;
+            background: #0080ff;
             color: white;
             padding: 15px 0;
-            border-bottom: 3px solid #34495e;
+            border-bottom: 3px solid #3498db;
         }
 
         nav {
@@ -50,15 +61,17 @@
         }
 
         .content {
+            flex: 1;
             max-width: 800px;
             margin: 40px auto;
             padding: 0 20px;
+            width: 100%;
         }
 
         h2 {
             font-size: 28px;
             margin-bottom: 25px;
-            color: #2c3e50;
+            color: #0080ff;
             border-bottom: 2px solid #3498db;
             padding-bottom: 10px;
         }
@@ -68,6 +81,7 @@
             padding: 30px;
             border-radius: 5px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
         }
 
         .form-group {
@@ -117,32 +131,17 @@
             background: #2980b9;
         }
 
-        .info-box {
-            background: #f9f9f9;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-left: 4px solid #3498db;
-        }
-
-        .info-box h3 {
-            margin-bottom: 10px;
-            color: #2c3e50;
-        }
-
-        .info-box ul {
-            margin-left: 20px;
-        }
-
-        .info-box li {
-            margin-bottom: 8px;
-        }
-
         footer {
-            background: #2c3e50;
+            background: #0080ff;
             color: white;
             text-align: center;
             padding: 20px;
-            margin-top: 50px;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 5px 0;
         }
 
         @media (max-width: 768px) {
@@ -158,9 +157,10 @@
         <nav>
             <div class="logo">Perpustakaan Kota</div>
             <ul class="nav-links">
-                <li><a href="landing-page.html">Beranda</a></li>
+                <li><a href="index.html">Beranda</a></li>
                 <li><a href="peminjaman.html">Peminjaman</a></li>
                 <li><a href="list-buku.html">List Buku</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
             </ul>
         </nav>
     </header>
@@ -168,26 +168,11 @@
     <div class="content">
         <h2>Form Peminjaman Buku</h2>
 
-        <div class="info-box">
-            <h3>Ketentuan Peminjaman:</h3>
-            <ul>
-                <li>Wajib memiliki kartu anggota perpustakaan yang masih aktif</li>
-                <li>Maksimal peminjaman 3 buku per anggota</li>
-                <li>Masa peminjaman 14 hari (dapat diperpanjang 1x)</li>
-                <li>Denda keterlambatan Rp 1.000/hari per buku</li>
-            </ul>
-        </div>
-
         <div class="form-container">
             <form id="formPeminjaman">
                 <div class="form-group">
-                    <label for="nama">Nama Lengkap *</label>
+                    <label for="nama">Nama Lengkap </label>
                     <input type="text" id="nama" name="nama" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="noAnggota">No. Anggota *</label>
-                    <input type="text" id="noAnggota" name="noAnggota" required>
                 </div>
 
                 <div class="form-group">
@@ -196,44 +181,47 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="noTelp">No. Telepon *</label>
+                    <label for="noTelp">No. Telepon </label>
                     <input type="tel" id="noTelp" name="noTelp" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="judulBuku">Judul Buku yang Dipinjam *</label>
+                    <label for="judulBuku">Judul Buku yang Dipinjam</label>
                     <select id="judulBuku" name="judulBuku" required>
                         <option value="">-- Pilih Buku --</option>
-                        <option value="Bumi Manusia">Bumi Manusia - Pramoedya Ananta Toer</option>
-                        <option value="Laskar Pelangi">Laskar Pelangi - Andrea Hirata</option>
-                        <option value="Cantik Itu Luka">Cantik Itu Luka - Eka Kurniawan</option>
-                        <option value="Pulang">Pulang - Leila S. Chudori</option>
-                        <option value="Negeri 5 Menara">Negeri 5 Menara - Ahmad Fuadi</option>
-                        <option value="Sang Pemimpi">Sang Pemimpi - Andrea Hirata</option>
+                        <option value="Cerita1">Cerita1</option>
+                        <option value="Cerita2">Cerita2</option>
+                        <option value="Cerita3">Cerita3</option>
+                        <option value="Cerita4">Cerita4</option>
+                        <option value="Cerita5">Cerita5</option>
+                        <option value="Cerita6">Cerita6</option>
+                        <option value="Cerita7">Cerita7</option>
+                        <option value="Cerita8">Cerita8</option>
+                        <option value="Cerita9">Cerita9</option>
+                        <option value="Cerita10">Cerita10</option>
+                        <option value="Cerita11">Cerita11</option>
+                        <option value="Cerita12">Cerita12</option>
+                        <option value="Cerita13">Cerita13</option>
+                        <option value="Cerita14">Cerita14</option>
+                        <option value="Cerita15">Cerita15</option>
+                        <option value="Cerita16">Cerita16</option>
+                        <option value="Cerita17">Cerita17</option>
+                        <option value="Cerita18">Cerita18</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="tanggalPinjam">Tanggal Peminjaman *</label>
+                    <label for="tanggalPinjam">Tanggal Peminjaman</label>
                     <input type="date" id="tanggalPinjam" name="tanggalPinjam" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="tanggalKembali">Tanggal Pengembalian *</label>
+                    <label for="tanggalKembali">Tanggal Pengembalian</label>
                     <input type="date" id="tanggalKembali" name="tanggalKembali" required>
                 </div>
 
                 <button type="submit" class="btn-submit">Ajukan Peminjaman</button>
             </form>
-        </div>
-
-        <div class="info-box" style="margin-top: 30px;">
-            <h3>Jam Operasional Peminjaman:</h3>
-            <ul>
-                <li>Senin - Jumat: 08.00 - 16.00 WIB</li>
-                <li>Sabtu: 08.00 - 12.00 WIB</li>
-                <li>Minggu & Hari Libur: Tutup</li>
-            </ul>
         </div>
     </div>
 
@@ -247,7 +235,6 @@
             e.preventDefault();
             
             const nama = document.getElementById('nama').value;
-            const noAnggota = document.getElementById('noAnggota').value;
             const judulBuku = document.getElementById('judulBuku').value;
             
             alert('Peminjaman berhasil diajukan!\n\nNama: ' + nama + '\nNo. Anggota: ' + noAnggota + '\nBuku: ' + judulBuku + '\n\nSilakan datang ke perpustakaan untuk mengambil buku.');
